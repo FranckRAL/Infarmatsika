@@ -1,0 +1,87 @@
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgres"
+}
+
+enum Status {
+  ACTIVE
+  COMPLETED
+}
+
+model ProductionCycle {
+  id              Int      @id @default(autoincrement())
+  name            String
+  breed           String?
+  startDate       DateTime @default(now())
+  initialQuantity Int
+  status          Status   @default(ACTIVE)
+  notes           String?
+
+  dailyLogs DailyLog[]
+  expenses  Expense[]
+  sales     Sale[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([startDate])
+  @@index([status])
+}
+
+model DailyLog {
+  id              Int      @id @default(autoincrement())
+  date            DateTime  @db.Date
+  deathCount      Int      @default(0)
+  feedKg          Float    @default(0)
+  waterLiters     Float?
+  averageWeightKg Float?
+  notes           String?
+
+  cycleId Int
+  cycle   ProductionCycle @relation(fields: [cycleId], references: [id], onDelete: Restrict)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([cycleId, date])
+  @@index([date])
+}
+
+model Expense {
+  id          Int      @id @default(autoincrement())
+  date        DateTime @default(now())
+  category    String
+  description String?
+  amount      Int
+
+  cycleId Int
+  cycle   ProductionCycle @relation(fields: [cycleId], references: [id], onDelete: Restrict)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([cycleId, date])
+}
+
+model Sale {
+  id          Int      @id @default(autoincrement())
+  date        DateTime @default(now())
+  quantity    Int
+  unitPrice   Int
+  totalAmount Int
+  customer    String?
+  notes       String?
+
+  cycleId Int
+  cycle   ProductionCycle @relation(fields: [cycleId], references: [id], onDelete: Restrict)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([cycleId, date])
+}
