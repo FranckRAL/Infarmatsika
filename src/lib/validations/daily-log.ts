@@ -11,11 +11,6 @@ export const dailyLogSchema = z.object({
 
 export type DailyLogInput = z.infer<typeof dailyLogSchema>;
 
-export const cycleIdSchema = z.preprocess(
-  (val) => (typeof val === "string" && val.trim() !== "" ? Number(val) : val),
-  z.number().int().positive("A valid cycle ID is required."),
-);
-
 export const createDailyLogSchema = dailyLogSchema.extend({
   cycleId: z.coerce.number().int().positive(),
 });

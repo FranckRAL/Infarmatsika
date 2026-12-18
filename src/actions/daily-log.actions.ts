@@ -60,7 +60,6 @@ export async function createDailyLog(formData: FormData) {
 }
 
 export async function updateDailyLog(id: number, rawInput: unknown) {
-  // const rawData = formDataToObject<Record<string, unknown>>(rawInput);
 
   const validation = validateWithSchema(updateDailyLogSchema, rawInput);
 
@@ -77,12 +76,15 @@ export async function updateDailyLog(id: number, rawInput: unknown) {
   }
 
   try {
-    const result = await dailyLogService.update(id, validation.data);
+    const updatedDailyLog = await dailyLogService.update(id, validation.data);
 
     revalidatePath("/daily-log");
     revalidatePath(`/daily-log/${id}`);
 
-    return result;
+    return {
+      ok: true as const,
+      data: updatedDailyLog
+    };
   } catch (error) {
     return {
       ok: false as const,

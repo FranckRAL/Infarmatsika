@@ -75,7 +75,7 @@ export async function createProductionCycleAction(formData: FormData) {
 
   try {
     const created = await productionCycleService.create(
-      validation.data as ProductionCycleInput,
+      validation.data,
     );
 
     revalidatePath("/production-cycles");

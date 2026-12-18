@@ -1,4 +1,3 @@
-
 generator client {
   provider = "prisma-client"
   output   = "../generated/prisma"
@@ -35,7 +34,7 @@ model ProductionCycle {
 
 model DailyLog {
   id              Int      @id @default(autoincrement())
-  date            DateTime  @db.Date
+  date            DateTime @db.Date
   deathCount      Int      @default(0)
   feedKg          Float    @default(0)
   waterLiters     Float?
@@ -57,7 +56,11 @@ model Expense {
   date        DateTime @default(now())
   category    String
   description String?
-  amount      Int
+
+  quantity    Float
+  unit        String
+  unitPrice   Int
+  totalAmount Int
 
   cycleId Int
   cycle   ProductionCycle @relation(fields: [cycleId], references: [id], onDelete: Restrict)
