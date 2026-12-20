@@ -25,7 +25,7 @@ function handleActionError(error: unknown) {
   };
 }
 
-export async function createDailyLog(formData: FormData) {
+export async function createDailyLogAction(formData: FormData) {
   const rawData = formDataToObject<Record<string, unknown>>(formData);
 
   const validation = validateWithSchema(createDailyLogSchema, rawData);
@@ -59,7 +59,7 @@ export async function createDailyLog(formData: FormData) {
   }
 }
 
-export async function updateDailyLog(id: number, rawInput: unknown) {
+export async function updateDailyLogAction(id: number, rawInput: unknown) {
 
   const validation = validateWithSchema(updateDailyLogSchema, rawInput);
 

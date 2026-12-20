@@ -31,7 +31,7 @@ function handleActionError(error: unknown) {
 }
 
 
-export async function createExpense(formData: FormData) {
+export async function createExpenseAction(formData: FormData) {
 
     const rawData = formDataToObject(formData);
     const validation  = validateWithSchema(createExpenseSchema, rawData);
@@ -69,7 +69,7 @@ export async function createExpense(formData: FormData) {
     
 }
 
-export async function updateExpense(id: number, rawData: unknown){
+export async function updateExpenseAction(id: number, rawData: unknown){
 
     const validation  = validateWithSchema(updateExpenseSchema, rawData);
 
