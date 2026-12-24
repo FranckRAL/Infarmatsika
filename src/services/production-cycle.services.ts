@@ -67,7 +67,7 @@ export const productionCycleService = {
   },
 
   async findById(id: number) {
-    return prisma.productionCycle.findUnique({
+    return await prisma.productionCycle.findUnique({
       where: { id },
       include: {
         _count: {
@@ -90,14 +90,14 @@ export const productionCycleService = {
     if (!existing) {
       throw new ProductionCycleServiceError(
         "NOT_FOUND",
-        "Ce cycle de production n'existe pas.",
+        "This cycle doesn't exist",
       );
     }
 
     if (existing.status === "COMPLETED") {
       throw new ProductionCycleServiceError(
         "ALREADY_COMPLETED",
-        "Impossible de modifier un cycle clôturé.",
+        "Unable to Edit Completed cycle",
       );
     }
 
@@ -137,7 +137,7 @@ export const productionCycleService = {
         if (!existing) {
           throw new ProductionCycleServiceError(
             "NOT_FOUND",
-            "Ce cycle de production n'existe pas.",
+            "Cycle Doesn't exist",
           );
         }
 
@@ -176,8 +176,6 @@ export const productionCycleService = {
         };
       });
     } catch (error) {
-      // Une nouvelle donnée a éventuellement été créée
-      // entre la vérification et la suppression.
       if (hasPrismaCode(error, "P2003")) {
         try {
           const cycle = await prisma.productionCycle.update({
@@ -194,7 +192,7 @@ export const productionCycleService = {
           if (hasPrismaCode(fallbackError, "P2025")) {
             throw new ProductionCycleServiceError(
               "NOT_FOUND",
-              "Ce cycle de production n'existe plus.",
+              "Cycle Doesn't exist",
             );
           }
 
@@ -224,5 +222,5 @@ export const productionCycleService = {
     });
 
     return cycle?.initialQuantity ?? null;
-  }
+  },
 };
