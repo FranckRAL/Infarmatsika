@@ -1,8 +1,11 @@
-import React from 'react'
+import HeadBar from "@/components/pieces/HeadBar"
 
 const page = () => {
   return (
-    <div>page</div>
+    <section>
+      <HeadBar />
+
+    </section>
   )
 }
 
