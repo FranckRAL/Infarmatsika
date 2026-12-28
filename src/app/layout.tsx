@@ -3,6 +3,8 @@ import { Inter, Poppins } from "next/font/google";
 import "./globals.css";
 import Sidebar from "@/components/pieces/Sidebar";
 import { SidebarProvider } from "@/contexts/sidebar-context";
+import HeadBar from "@/components/pieces/HeadBar";
+import SidebarOffset from "@/components/pieces/SidebarOffset";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -28,13 +30,18 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${poppins.variable} ${inter.variable} h-full antialiased`}
     >
       <SidebarProvider>
-        <body className="min-h-screen w-full">
-          <div className="flex min-h-screen w-full">
-            <Sidebar />
+        <div className="min-h-screen">
+          <Sidebar />
 
-            <main className="min-w-0 flex-1 p-6">{children}</main>
+          <div className="flex min-h-screen">
+            <SidebarOffset />
+
+            <div className="min-w-0 flex-1 p-6">
+              <HeadBar />
+              {children}
+            </div>
           </div>
-        </body>
+        </div>
       </SidebarProvider>
     </html>
   );

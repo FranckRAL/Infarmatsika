@@ -3,7 +3,7 @@ import HeadBar from "@/components/pieces/HeadBar"
 const page = () => {
   return (
     <section>
-      <HeadBar />
+      <h1>Main Page</h1>
 
     </section>
   )

@@ -23,23 +23,24 @@ const Sidebar = () => {
         />
       )}
 
+      {/* Fixed Sidebar */}
       <aside
         className={`
           fixed inset-y-0 left-0 z-50
-          min-h-screen bg-sidebar pt-8
-          w-64 transition-all duration-300 ease-in-out
-          md:sticky md:top-0 md:z-20 md:translate-x-0
+          h-dvh overflow-y-auto overflow-x-hidden
+          bg-sidebar pt-8
+          transition-[width,transform] duration-300 ease-in-out
           ${
             isSidebarOpen
-              ? "translate-x-0 md:w-64"
-              : "-translate-x-full md:w-20"
+              ? "w-64 translate-x-0"
+              : "w-64 -translate-x-full md:w-20 md:translate-x-0"
           }
         `}
       >
         {/* Brand */}
         <div
           className={`
-            flex flex-col mb-10 items-center
+            flex flex-col items-center mb-10
             ${!isSidebarOpen ? "md:mb-8" : ""}
           `}
         >
@@ -48,7 +49,7 @@ const Sidebar = () => {
             width={isSidebarOpen ? 80 : 48}
             height={isSidebarOpen ? 80 : 48}
             alt="InFarmatsika logo"
-            className="object-contain"
+            className="shrink-0 object-contain"
             priority
           />
 
@@ -56,13 +57,8 @@ const Sidebar = () => {
             href="/"
             onClick={closeSidebar}
             className={`
-              mt-2 whitespace-nowrap text-white font-heading
-              text-2xl transition-all duration-200
-              ${
-                isSidebarOpen
-                  ? "opacity-100"
-                  : "hidden md:hidden"
-              }
+              mt-2 whitespace-nowrap text-white font-heading text-2xl
+              ${!isSidebarOpen ? "hidden" : "block"}
             `}
           >
             In<em className="text-brand-accent not-italic">Farm</em>atsika
@@ -101,12 +97,8 @@ const Sidebar = () => {
 
                     <span
                       className={`
-                        whitespace-nowrap transition-all duration-200
-                        ${
-                          isSidebarOpen
-                            ? "opacity-100"
-                            : "hidden"
-                        }
+                        whitespace-nowrap
+                        ${!isSidebarOpen ? "hidden" : "block"}
                       `}
                     >
                       {navlink.label}
